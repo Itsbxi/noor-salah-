@@ -1,0 +1,6 @@
+{
+  "name": "Noor Salah",
+  "description": "Prayer times, azan reminders, Qibla compass, Quran reader with translations & offline audio, widgets, and daily prayer tracker with monthly stats.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
