@@ -31,9 +31,10 @@ jobs:
           "$SDKM" --install "platforms;android-37.0" || "$SDKM" --install "platforms;android-37" || true
           ls -la "$ANDROID_HOME/platforms" || true
 
-      - name: Set up Gradle
+      - name: Set up Gradle 9.3.1
         uses: gradle/actions/setup-gradle@v4
         with:
+          gradle-version: '9.3.1'
           validate-wrappers: false
 
       - name: Prepare .env and debug keystore
@@ -56,11 +57,8 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-
       - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
+        run: gradle :app:assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
