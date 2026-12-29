@@ -21,7 +21,7 @@ class AppContainer(context: Context) {
 
     val database: SalahDatabase = SalahDatabase.getInstance(context)
     val preferencesRepository: PreferencesRepository = PreferencesRepository(context)
-    val soundEngine: RetroSoundEngine = RetroSoundEngine()
+    val soundEngine: RetroSoundEngine = RetroSoundEngine(context.applicationContext)
     val locationHelper: LocationHelper = LocationHelper(context)
     val quranRepository: QuranRepository = QuranRepository(database.quranDao(), okHttpClient)
     val audioPlayer: QuranAudioPlayer = QuranAudioPlayer(

@@ -57,7 +57,7 @@ class AzanReceiver : BroadcastReceiver() {
                 ) == PackageManager.PERMISSION_GRANTED
 
             if (soundStyle != "silent") {
-                (soundEngine ?: RetroSoundEngine()).playAzanChime(soundStyle)
+                (soundEngine ?: RetroSoundEngine(context.applicationContext)).playAzanChime(soundStyle)
             }
 
             if (!hasPerm) return
